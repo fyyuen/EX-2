@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>閱讀理解小學堂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF7E5F;
+            --secondary-color: #FEB47B;
+            --accent-color: #4facfe;
+            --bg-color: #fdfbfb;
+            --card-bg: #ffffff;
+            --success-color: #48c6ef;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        /* 頂部標題區 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 內容區塊卡片 */
+        section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        /* 課文內容 */
+        .lesson-text {
+            font-size: 1.3rem;
+            white-space: pre-line;
+            border-left: 8px solid var(--accent-color);
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        /* 解說區塊 */
+        .explanation {
+            background-color: #e0f2f1;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .explanation::before {
+            content: '💡';
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .lesson-image {
+            width: 100%;
+            border-radius: 15px;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* 測驗區 */
+        .quiz-container h2 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .question p {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .options label {
+            display: block;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .options label:hover {
+            background: #e9ecef;
+        }
+
+        .options input {
+            margin-right: 10px;
+        }
+
+        #submit-btn {
+            display: block;
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 126, 95, 0.4);
+            transition: 0.3s;
+        }
+
+        #submit-btn:hover {
+            background: #ff6b4a;
+            transform: translateY(-2px);
+        }
+
+        #result-area {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: none;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .success { background-color: #d4edda; color: #155724; }
+        .retry { background-color: #fff3cd; color: #856404; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌟 趣味閱讀冒險島 🌟</h1>
+        <p>今天我們要來讀一個關於勇氣與智慧的故事...</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>📖 課文讀讀看</h2>
+            <div class="lesson-text">
+                有一隻名叫「小黑」的螞蟻，這天他在森林裡發現了一顆巨大的糖果。
+                小黑沒有立刻吃掉它，而是回頭呼喚同伴。
+                雖然路途遙遠，但大家齊心協力，終於把糖果搬回了家。
+            </div>
+
+            <div class="explanation">
+                <strong>老師說說話：</strong> 這裡的「齊心協力」是指大家心往一處想，勁往一處使，共同完成一件事喔！
+            </div>
+
+            
+
+            <div class="lesson-text">
+                這次的經歷讓小黑明白，一個人的力量很小，但一群人的力量是非常巨大的。
+                這就是團結的力量！
+            </div>
+        </section>
+
+        <section class="quiz-container">
+            <h2>📝 智慧小挑戰 (5題)</h2>
+            <div id="quiz-form">
+                <div class="question">
+                    <p>1. 故事的主角是誰？</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="A"> 小紅蟻</label>
+                        <label><input type="radio" name="q1" value="B"> 小黑（螞蟻）</label>
+                        <label><input type="radio" name="q1" value="C"> 小蜜蜂</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>2. 小黑在森林裡發現了什麼？</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="A"> 一片葉子</label>
+                        <label><input type="radio" name="q2" value="B"> 一顆大糖果</label>
+                        <label><input type="radio" name="q2" value="C"> 一朵小花</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>3. 小黑發現食物後的反應是什麼？</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="A"> 自己偷偷吃掉</label>
+                        <label><input type="radio" name="q3" value="B"> 回家睡覺</label>
+                        <label><input type="radio" name="q3" value="C"> 回頭呼喚同伴</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>4. 他們最後是如何把東西搬回家的？</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="A"> 請大象幫忙</label>
+                        <label><input type="radio" name="q4" value="B"> 齊心協力搬運</label>
+                        <label><input type="radio" name="q4" value="C"> 用風吹回家</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>5. 這個故事主要想告訴我們什麼道理？</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="A"> 糖果很好吃</label>
+                        <label><input type="radio" name="q5" value="B"> 團結力量大</label>
+                        <label><input type="radio" name="q5" value="C"> 森林很危險</label>
+                    </div>
+                </div>
+
+                <button id="submit-btn" onclick="checkQuiz()">交卷看成果！</button>
+            </div>
+
+            <div id="result-area"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 創意教學網頁設計</p>
+    </footer>
+
+    <script>
+        function checkQuiz() {
+            const answers = {
+                q1: "B",
+                q2: "B",
+                q3: "C",
+                q4: "B",
+                q5: "B"
+            };
+
+            let score = 0;
+            let total = 5;
+            const form = document.getElementById('quiz-form');
+            const resultArea = document.getElementById('result-area');
+
+            // 檢查每一題
+            for (let i = 1; i <= total; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && selected.value === answers[`q${i}`]) {
+                    score++;
+                }
+            }
+
+            // 顯示反饋
+            resultArea.style.display = 'block';
+            if (score === total) {
+                resultArea.className = 'success';
+                resultArea.innerHTML = `🌟 太神了！你得到滿分 ${score}/${total} 分！<br>你擁有超強的閱讀理解力，就像小黑一樣聰明！`;
+            } else if (score >= 3) {
+                resultArea.className = 'retry';
+                resultArea.innerHTML = `👍 不錯喔！你得到 ${score}/${total} 分。<br>再仔細看一遍解說，下次一定能拿滿分！`;
+            } else {
+                resultArea.className = 'retry';
+                resultArea.innerHTML = `💪 加油！你得到 ${score}/${total} 分。<br>沒關係，多讀幾次課文，大腦會更靈活喔！`;
+            }
+
+            // 捲動到結果區
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
